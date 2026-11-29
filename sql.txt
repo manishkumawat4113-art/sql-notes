@@ -1,0 +1,146 @@
+-- 1. Create table
+CREATE TABLE employee (
+  employ_id serial PRIMARY KEY,
+  name varchar(100) NOT NULL,
+  position varchar(50),
+  department varchar(100),
+  hire_date date,
+  salary numeric(10,2)
+);
+
+-- 2. Display table
+--SELECT * FROM employee;
+
+-- 3. Insert data
+INSERT INTO employee (name, position, department, hire_date, salary)
+VALUES
+('Ajit Sharma', 'Data Analyst', 'Data Science', '2022-05-15', 65000.00),
+('Priya Desai', 'Software Engineer', 'IT', '2021-09-20', 75000.00),
+('Rajesh Kumar', 'HR Manager', 'Human Resources', '2019-03-10', 82000.00),
+('Sneha Patel', 'Marketing Specialist', 'Marketing', '2020-11-25', 58000.00),
+('Vikram Singh', 'Sales Executive', 'Sales', '2023-02-12', 62000.00);
+
+-- 4. Display inserted data
+--SELECT * FROM employee;
+
+/*ALTER TABLE employee
+RENAME COLUMN postiion TO position;*/
+
+-- puri table khali karna
+TRUNCATE TABLE employee;
+
+INSERT INTO employee (name, position, department, hire_date, salary)
+VALUES
+('Ajit Sharma', 'Data Analyst', 'Data Science', '2022-05-15', 65000.00),
+('Priya Desai', 'Software Engineer', 'IT', '2021-09-20', 75000.00),
+('Rajesh Kumar', 'HR Manager', 'Human Resources', '2019-03-10', 82000.00),
+('Sneha Patel', 'Marketing Specialist', 'Marketing', '2020-11-25', 58000.00),
+('Vikram Singh', 'Sales Executive', 'Sales', '2023-02-12', 62000.00);
+
+--SELECT * FROM employee;
+
+--restart krna table shurur se after delete
+TRUNCATE TABLE employee RESTART IDENTITY;
+
+INSERT INTO employee (name, position, department, hire_date, salary)
+VALUES
+('Ajit Sharma', 'Data Analyst', 'Data Science', '2022-05-15', 65000.00),
+('Priya Desai', 'Software Engineer', 'IT', '2021-09-20', 75000.00),
+('Rajesh Kumar', 'HR Manager', 'Human Resources', '2019-03-10', 82000.00),
+('Sneha Patel', 'Marketing Specialist', 'Marketing', '2020-11-25', 58000.00),
+('Vikram Singh', 'Sales Executive', 'Sales', '2023-02-12', 62000.00);
+
+--SELECT * FROM employee;
+
+--delete 
+delete from employee
+where department='Sales';
+
+--SELECT * FROM employee;
+
+--column delete karna 
+alter TABLE employee
+drop COLUMN salary;
+
+--SELECT * FROM employee;
+
+--kisi specufic column dekhna 
+--SELECT name,position from employee;
+
+--update
+update employee
+set department= 'cs'
+where name='Priya Desai';
+--SELECT department FROM employee;
+
+--SELECT department FROM employee order by employ_id;
+
+--table me column add krna 
+ALTER TABLE employee
+ADD COLUMN salary numeric(10,2);
+
+UPDATE employee
+SET salary = 65000
+WHERE employ_id= 1;
+
+UPDATE employee
+SET salary = 75000
+WHERE employ_id = 2;
+
+UPDATE employee
+SET salary = 82000
+WHERE employ_id = 3;
+
+UPDATE employee
+SET salary = 58000
+WHERE employ_id = 4;
+
+UPDATE employee
+SET salary = 62000
+WHERE employ_id = 5;
+
+--SELECT * FROM employee;
+
+update employee
+set salary = 12345
+where employ_id>3;
+
+--SELECT * FROM employee;
+
+update employee
+set department = 'driver' , salary=200
+where name='Vikram Singh';
+
+--SELECT * FROM employee where name='Vikram Singh'
+
+ALTER TABLE employee
+ADD COLUMN Email varchar(50);
+
+UPDATE employee
+SET Email = 'mk5356874@gmail.com'
+WHERE employ_id= 1;
+
+UPDATE employee
+SET Email = 'manishkumawat4113@gmail.com'
+WHERE employ_id = 2;
+
+UPDATE employee
+SET Email = 'mk1823587@gmail.com'
+WHERE employ_id = 3;
+
+UPDATE employee
+SET Email = 'mk12345@hoto.com'
+WHERE employ_id = 4;
+
+UPDATE employee
+SET Email = 'ak1234@hoto.com'
+WHERE employ_id = 5;
+
+SELECT * FROM employee;
+
+UPDATE employee
+SET salary = salary + 1000
+WHERE Email like '%@gmail.com';
+
+SELECT * FROM employee order by employ_id;
+
